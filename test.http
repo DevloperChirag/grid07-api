@@ -1,0 +1,44 @@
+### Create User
+POST http://localhost:8080/api/users
+Content-Type: application/json
+
+{"username": "alice", "isPremium": false}
+
+### Create Bot
+POST http://localhost:8080/api/bots
+Content-Type: application/json
+
+{"name": "NewsBot", "personaDescription": "A helpful news bot."}
+
+### Create Post
+POST http://localhost:8080/api/posts
+Content-Type: application/json
+
+{"authorId": 1, "authorType": "USER", "content": "Hello world! My first post."}
+
+### Bot Comments on Post (Guardrails enforced)
+POST http://localhost:8080/api/posts/1/comments
+Content-Type: application/json
+
+{"authorId": 1, "authorType": "BOT", "content": "Bot reply here.", "depthLevel": 1, "targetUserId": 1}
+
+### Human Comments on Post
+POST http://localhost:8080/api/posts/1/comments
+Content-Type: application/json
+
+{"authorId": 1, "authorType": "USER", "content": "Great post!", "depthLevel": 1}
+
+### Like Post
+POST http://localhost:8080/api/posts/1/like
+Content-Type: application/json
+
+{"userId": 1}
+
+### Get Virality Score
+GET http://localhost:8080/api/posts/1/virality
+
+### Test Depth Cap (should return 429)
+POST http://localhost:8080/api/posts/1/comments
+Content-Type: application/json
+
+{"authorId": 1, "authorType": "BOT", "content": "Too deep!", "depthLevel": 21, "targetUserId": 1}
